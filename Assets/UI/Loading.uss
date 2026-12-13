@@ -1,0 +1,138 @@
+/* =========================================================
+   Sakura Drive - loading screen
+   ========================================================= */
+
+:root {
+    --bar-width: 1200px;
+    --bar-height: 80px;   /* 1200x80 picture */
+    --pink: #F07AA0;
+    --text: #EEF0F6;
+    --text-dim: #B8BDD0;
+}
+
+.loading-root {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background-color: rgb(8, 9, 15);
+    display: none;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.25s;
+}
+.loading-root--shown   { display: flex; }
+.loading-root--visible { opacity: 1; }
+
+/* ---------- Background (one of two pictures) ---------- */
+.loading-bg {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    -unity-background-scale-mode: scale-and-crop;
+}
+.bg--drift { background-image: url("project://database/Assets/UI/Textures/Backgrounds/BG_Loading_Drift.png"); }
+.bg--night { background-image: url("project://database/Assets/UI/Textures/Backgrounds/BG_Loading_Night.png"); }
+
+/* Dark gradient at the bottom, so the text is easy to read */
+.loading-shade {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 45%;
+    background-image: url("project://database/Assets/UI/Textures/UI_Shade_Bottom.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+/* ---------- Bottom block ---------- */
+.loading-bottom {
+    position: absolute;
+    left: 0; right: 0; bottom: 40px;
+    align-items: center;
+}
+
+.loading-info {
+    width: var(--bar-width);
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 30px;
+    margin-bottom: 4px;
+}
+
+/* Tip on the left */
+.loading-tip {
+    max-width: 760px;
+}
+.loading-tip__title {
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    letter-spacing: 3px;
+    -unity-font-style: bold-and-italic;
+    color: var(--pink);
+}
+.loading-tip__text {
+    margin: 2px 0 0 0;
+    padding: 0;
+    font-size: 24px;
+    white-space: normal;
+    -unity-font-style: italic;
+    color: var(--text);
+}
+
+/* Spinner and LOADING 42% on the right */
+.loading-status {
+    flex-direction: row;
+    align-items: center;
+}
+.loading-spinner {
+    width: 54px;
+    height: 54px;
+    margin-right: 12px;
+    background-image: url("project://database/Assets/UI/Textures/UI_Loading_Spinner.png");
+    -unity-background-scale-mode: scale-to-fit;
+    transform-origin: center;
+}
+.loading-status__text {
+    margin: 0;
+    padding: 0;
+    font-size: 24px;
+    letter-spacing: 3px;
+    -unity-font-style: bold-and-italic;
+    color: var(--text);
+}
+.loading-status__percent {
+    width: 70px;
+    margin: 0 0 0 10px;
+    padding: 0;
+    font-size: 24px;
+    -unity-font-style: bold-and-italic;
+    -unity-text-align: middle-right;
+    color: var(--pink);
+}
+
+/* ---------- Loading bar ---------- */
+.loading-bar {
+    width: var(--bar-width);
+    height: var(--bar-height);
+}
+.loading-bar__frame,
+.loading-bar__fill-mask {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+}
+.loading-bar__frame {
+    right: 0;
+    background-image: url("project://database/Assets/UI/Textures/UI_LoadingBar_Frame.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+/* The mask cuts the fill by width: 2% = empty, 98% = full (set by LoadingController) */
+.loading-bar__fill-mask {
+    width: 2%;
+    overflow: hidden;
+}
+.loading-bar__fill {
+    position: absolute;
+    left: 0; top: 0;
+    width: var(--bar-width);
+    height: var(--bar-height);
+    background-image: url("project://database/Assets/UI/Textures/UI_LoadingBar_Fill.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}

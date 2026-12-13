@@ -1,0 +1,99 @@
+/* =========================================================
+   Sakura Drive - main menu
+   Buttons and windows use Menu.uss. This file only places things on the screen.
+   ========================================================= */
+
+:root {
+    --column-left: 9%;     /* distance of the logo and buttons from the left edge */
+    --logo-width: 620px;
+    --logo-height: 233px;  /* 1615x607 picture */
+}
+
+.main-root {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+}
+
+/* Background picture, fills the screen without stretching */
+.main-bg {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background-image: url("project://database/Assets/UI/Textures/Backgrounds/BG_MainMenu.png");
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+/* Dark gradient on the left, so the buttons are easy to read */
+.main-shade {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 55%;
+    background-image: url("project://database/Assets/UI/Textures/UI_Shade_Left.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+/* ---------- Left column ---------- */
+.main-column {
+    position: absolute;
+    left: var(--column-left);
+    top: 0; bottom: 0;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.main-logo {
+    width: var(--logo-width);
+    height: var(--logo-height);
+    margin-left: -20px;
+    background-image: url("project://database/Assets/UI/Textures/UI_Logo.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.main-divider {
+    width: 440px;
+    margin: 10px 0 22px 40px;
+}
+
+.main-buttons {
+    align-items: flex-start;
+}
+
+.main-button {
+    width: 440px;
+    height: 82px;
+    margin: 5px 0;
+    font-size: 28px;
+}
+
+/* ---------- Version text (bottom left) ---------- */
+.main-version {
+    position: absolute;
+    left: 24px;
+    bottom: 16px;
+    font-size: 16px;
+    -unity-font-style: italic;
+    color: rgba(238, 240, 246, 0.45);
+}
+
+/* ---------- Intro animation: elements slide in from the left ---------- */
+.intro {
+    transition-property: opacity, translate;
+    transition-duration: 0.45s, 0.45s;
+    transition-timing-function: ease-out-cubic, ease-out-cubic;
+}
+.intro--hidden {
+    opacity: 0;
+    translate: -60px 0;
+}
+
+/* ---------- Fade layer ---------- */
+.fader {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background-color: rgb(8, 9, 15);
+    opacity: 1;
+    transition-property: opacity;
+    transition-duration: 0.25s;
+}
+.fader--clear {
+    opacity: 0;
+}

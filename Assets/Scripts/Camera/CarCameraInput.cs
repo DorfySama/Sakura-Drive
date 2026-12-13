@@ -1,33 +1,28 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
+// Camera input: free look (right mouse button), mouse movement and wheel zoom.
+// It does not create its own InputSystem_Actions. Everything comes from CarInputHandler.
 public class CarCameraInput : MonoBehaviour
 {
-    private InputSystem_Actions _inputActions;
+    [Tooltip("The CarInputHandler on the car. If empty, it is found automatically.")]
+    [SerializeField] private CarInputHandler _inputHandler;
+
+    private bool _isGameplayActive;
 
     public bool IsLooking { get; private set; }
     public Vector2 LookInput { get; private set; }
 
-    // Mouse wheel for zoom: 1 = wheel up (zoom in), -1 = wheel down (zoom out), 0 = no scroll this frame.
+    // Mouse wheel: 1 = wheel up (zoom in), -1 = wheel down (zoom out), 0 = no scroll this frame.
     public float ZoomInput { get; private set; }
-
-    private bool _isGameplayActive;
 
     private void Awake()
     {
-        _inputActions = new InputSystem_Actions();
-    }
+        if (_inputHandler == null) _inputHandler = FindFirstObjectByType<CarInputHandler>();
 
-    private void OnEnable()
-    {
-        _inputActions.Camera.Enable();
-    }
-
-    private void OnDisable()
-    {
-        if (_inputActions != null)
+        if (_inputHandler == null)
         {
-            _inputActions.Camera.Disable();
+            Debug.LogError("CarCameraInput: assign CarInputHandler.", this);
+            enabled = false;
         }
     }
 
@@ -35,42 +30,33 @@ public class CarCameraInput : MonoBehaviour
     {
         if (!_isGameplayActive)
         {
-            IsLooking = false;
-            LookInput = Vector2.zero;
-            ZoomInput = 0f;
+            ClearInput();
             return;
         }
 
-        IsLooking = Mouse.current != null &&
-                    Mouse.current.rightButton.isPressed;
+        IsLooking = _inputHandler.FreeLookInput;
+        LookInput = IsLooking ? new Vector2(_inputHandler.LookX, _inputHandler.LookY) : Vector2.zero;
 
-        LookInput = IsLooking
-            ? new Vector2(
-                _inputActions.Camera.LookX.ReadValue<float>(),
-                _inputActions.Camera.LookY.ReadValue<float>())
-            : Vector2.zero;
-
-        // Only the direction of the wheel matters, because the size of one click is different on different systems.
-        float scroll = _inputActions.Camera.Zoom.ReadValue<float>();
+        // Only the wheel direction matters, because one click has a different size on different systems.
+        float scroll = _inputHandler.Zoom;
         ZoomInput = Mathf.Abs(scroll) > 0.01f ? Mathf.Sign(scroll) : 0f;
     }
 
+    // true = playing (cursor hidden and locked), false = pause or menu (cursor free).
     public void SetGameplayActive(bool active)
     {
         _isGameplayActive = active;
 
         Cursor.visible = !active;
-        Cursor.lockState = active
-            ? CursorLockMode.Locked
-            : CursorLockMode.None;
+        Cursor.lockState = active ? CursorLockMode.Locked : CursorLockMode.None;
 
+        ClearInput();
+    }
+
+    private void ClearInput()
+    {
         IsLooking = false;
         LookInput = Vector2.zero;
         ZoomInput = 0f;
-    }
-
-    private void OnDestroy()
-    {
-        _inputActions?.Dispose();
     }
 }

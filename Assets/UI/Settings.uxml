@@ -1,0 +1,62 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="Menu.uss" />
+
+    <!-- Settings window. Used inside HUD.uxml (and later the main menu) as a template. -->
+    <ui:VisualElement name="SettingsWindow" class="menu-window">
+
+        <ui:Label name="SettingsTitle" text="SETTINGS" class="menu-title" />
+        <ui:VisualElement class="menu-divider" />
+
+        <!-- Music volume -->
+        <ui:VisualElement name="MusicRow" class="settings-row">
+            <ui:VisualElement class="settings-icon settings-icon--music" />
+            <ui:Label text="MUSIC" class="settings-label" />
+            <ui:Slider name="MusicSlider" low-value="0" high-value="100" value="80" class="settings-slider" />
+            <ui:Label name="MusicValue" text="80" class="settings-value" />
+        </ui:VisualElement>
+
+        <!-- Sound volume (car and ambience) -->
+        <ui:VisualElement name="SoundRow" class="settings-row">
+            <ui:VisualElement class="settings-icon settings-icon--sound" />
+            <ui:Label text="SOUND" class="settings-label" />
+            <ui:Slider name="SoundSlider" low-value="0" high-value="100" value="80" class="settings-slider" />
+            <ui:Label name="SoundValue" text="80" class="settings-value" />
+        </ui:VisualElement>
+
+        <!-- Camera style -->
+        <ui:VisualElement name="CameraRow" class="settings-row">
+            <ui:VisualElement class="settings-icon settings-icon--camera" />
+            <ui:Label text="CAMERA" class="settings-label" />
+            <ui:VisualElement name="CameraSelector" class="quality-selector">
+                <ui:Button name="BtnCameraLeft" class="arrow-button arrow-button--left" />
+                <ui:Label name="CameraValue" text="CINEMATIC" class="quality-value" />
+                <ui:Button name="BtnCameraRight" class="arrow-button arrow-button--right" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Time of day -->
+        <ui:VisualElement name="SkyRow" class="settings-row">
+            <ui:VisualElement class="settings-icon settings-icon--sky" />
+            <ui:Label text="SKY" class="settings-label" />
+            <ui:VisualElement name="SkySelector" class="quality-selector">
+                <ui:Button name="BtnSkyLeft" class="arrow-button arrow-button--left" />
+                <ui:Label name="SkyValue" text="SUNSET" class="quality-value" />
+                <ui:Button name="BtnSkyRight" class="arrow-button arrow-button--right" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Graphics quality -->
+        <ui:VisualElement name="QualityRow" class="settings-row">
+            <ui:VisualElement class="settings-icon settings-icon--quality" />
+            <ui:Label text="QUALITY" class="settings-label" />
+            <ui:VisualElement name="QualitySelector" class="quality-selector">
+                <ui:Button name="BtnQualityLeft" class="arrow-button arrow-button--left" />
+                <ui:Label name="QualityValue" text="HIGH" class="quality-value" />
+                <ui:Button name="BtnQualityRight" class="arrow-button arrow-button--right" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="menu-divider menu-divider--bottom" />
+        <ui:Button name="BtnSettingsBack" text="BACK" class="menu-button" />
+    </ui:VisualElement>
+</ui:UXML>

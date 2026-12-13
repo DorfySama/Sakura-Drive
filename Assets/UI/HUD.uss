@@ -1,0 +1,210 @@
+/* =========================================================
+   Sakura Drive - HUD
+   Sizes in px are made for 1920x1080.
+   On other screens PanelSettings scales everything
+   (Scale With Screen Size, 1920x1080, Match 0.5).
+   Pictures are in Assets/UI/Textures/
+   ========================================================= */
+
+/* ---------- Variables: change sizes here ---------- */
+:root {
+    --margin: 32px;
+    --gap: 16px;
+    --speedo-size: 300px;
+    --minimap-size: 260px;
+    --minimap-zoom: 600px;   /* bigger = the island looks bigger on the minimap */
+    --nitro-w: 420px;
+    --nitro-h: 105px;        /* 1200x300 picture -> 4:1 */
+    --button-size: 72px;
+    --hints-w: 230px;
+    --hints-h: 320px;        /* 372x518 picture */
+    --pink: #F07AA0;
+    --navy: #1E2233;
+    --text: #EEF0F6;
+}
+
+/* ---------- Root and bars ---------- */
+.hud-root {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    flex-direction: column;
+    padding: var(--margin);
+}
+
+.hud-bar {
+    flex-direction: row;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+.hud-bar--top    { align-items: flex-start; }
+.hud-bar--bottom { align-items: flex-end; }
+
+.hud-spacer { flex-grow: 1; }
+
+/* ---------- Hints (bottom left) ---------- */
+.hints-panel {
+    width: var(--hints-w);
+    height: var(--hints-h);
+    background-image: url("project://database/Assets/UI/Textures/Hints_Preview.png");
+    -unity-background-scale-mode: scale-to-fit;
+    transition-property: opacity, translate;
+    transition-duration: 0.25s;
+}
+.hints-panel--hidden {
+    opacity: 0;
+    translate: -40px 0;
+}
+
+/* ---------- Buttons (top right) ---------- */
+.top-buttons {
+    flex-direction: row;
+}
+
+.hud-button {
+    width: var(--button-size);
+    height: var(--button-size);
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    -unity-background-scale-mode: scale-to-fit;
+    transition-property: scale;
+    transition-duration: 0.12s;
+}
+.hud-button:hover  { scale: 1.08 1.08; }
+.hud-button        { cursor: url("project://database/Assets/UI/Textures/Cursors/Cursor_Hover.png") 3 2; }
+.hud-button:active { scale: 0.94 0.94; }
+
+.hud-button--pause { background-image: url("project://database/Assets/UI/Textures/UI_Button_Pause.png"); }
+
+/* ---------- Minimap (top left) ---------- */
+.minimap {
+    width: var(--minimap-size);
+    height: var(--minimap-size);
+}
+
+/* Round window inside the frame (the hole is about 79% of the frame) */
+.minimap__mask {
+    position: absolute;
+    left: 10.5%; top: 10.5%; right: 10.5%; bottom: 10.5%;
+    overflow: hidden;
+    border-radius: 50%;
+    background-color: #2A3045;
+}
+
+/* The island picture. HUDController moves it so the car stays in the middle. */
+.minimap__map {
+    position: absolute;
+    width: var(--minimap-zoom);
+    height: var(--minimap-zoom);
+    left: 50%; top: 50%;
+    translate: -50% -50%;
+    background-image: url("project://database/Assets/UI/Textures/UI_Minimap_Island.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.minimap__frame {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background-image: url("project://database/Assets/UI/Textures/UI_Minimap_Frame.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.minimap__player {
+    position: absolute;
+    width: 28px; height: 28px;
+    left: 50%; top: 50%;
+    translate: -50% -50%;
+    background-image: url("project://database/Assets/UI/Textures/UI_Minimap_Player.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.minimap__north {
+    position: absolute;
+    width: 30px; height: 30px;
+    left: 50%; top: 2%;
+    translate: -50% 0;
+    background-image: url("project://database/Assets/UI/Textures/UI_Minimap_North.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* ---------- Gauges (bottom right) ---------- */
+.drive-cluster {
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+/* Nitro: three 1200x300 pictures stacked on top of each other */
+.nitro {
+    width: var(--nitro-w);
+    height: var(--nitro-h);
+    margin-bottom: 4px;
+}
+.nitro__glow,
+.nitro__frame,
+.nitro__fill-mask {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+}
+.nitro__frame {
+    background-image: url("project://database/Assets/UI/Textures/Nitro_Frame.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+.nitro__glow {
+    background-image: url("project://database/Assets/UI/Textures/Nitro_Glow.png");
+    -unity-background-scale-mode: scale-to-fit;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.2s;
+}
+.nitro--active .nitro__glow { opacity: 1; }
+
+/* The mask cuts the fill by width: 21.5% = empty, 97.5% = full tank (set by HUDController) */
+.nitro__fill-mask {
+    right: auto;
+    width: 97.5%;
+    overflow: hidden;
+}
+.nitro__fill {
+    position: absolute;
+    left: 0; top: 0;
+    width: var(--nitro-w);
+    height: var(--nitro-h);
+    background-image: url("project://database/Assets/UI/Textures/Nitro_Fill.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* Speedometer */
+.speedo {
+    width: var(--speedo-size);
+    height: var(--speedo-size);
+}
+.speedo__dial,
+.speedo__needle {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+.speedo__dial {
+    background-image: url("project://database/Assets/UI/Textures/Speedo_Dial.png");
+}
+.speedo__needle {
+    background-image: url("project://database/Assets/UI/Textures/Speedo_Needle.png");
+    transform-origin: center;
+    rotate: -135deg;          /* -135 = 0 RPM, 135 = 9000 RPM */
+}
+
+/* Speed number inside the small pink box */
+.speedo__value {
+    position: absolute;
+    left: 44%; top: 76.5%;
+    width: 12%; height: 8.5%;
+    margin: 0; padding: 0;
+    -unity-text-align: middle-center;
+    -unity-font-style: bold-and-italic;
+    font-size: 18px;
+    color: var(--text);
+}
+
+/* ---------- Shared ---------- */
+.hidden { display: none; }

@@ -1,0 +1,208 @@
+/* =========================================================
+   Sakura Drive - shared menu styles
+   Used by the pause window, the settings window and the main menu.
+   Pictures are in Assets/UI/Textures/
+   ========================================================= */
+
+:root {
+    --pink: #F07AA0;
+    --navy: #1E2233;
+    --border: #3D4566;
+    --text: #EEF0F6;
+    --text-dim: #9AA0B8;
+}
+
+/* ---------- Full-screen dark layer behind a window ---------- */
+.overlay {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(12, 13, 22, 0.72);
+}
+
+/* ---------- Window ---------- */
+.menu-window {
+    align-items: center;
+    padding: 36px 56px 40px 56px;
+    background-color: rgba(30, 34, 51, 0.97);
+    border-width: 3px;
+    border-color: var(--border);
+    border-radius: 28px;
+}
+
+.menu-title {
+    margin: 0;
+    padding: 0;
+    font-size: 40px;
+    letter-spacing: 4px;
+    -unity-font-style: bold-and-italic;
+    -unity-text-align: middle-center;
+    color: var(--text);
+}
+
+.menu-divider {
+    width: 420px;
+    height: 17px;
+    margin: 6px 0 18px 0;
+    background-image: url("project://database/Assets/UI/Textures/UI_Divider.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+.menu-divider--bottom {
+    margin: 18px 0 14px 0;
+}
+
+/* ---------- Slanted menu buttons (text is set in UXML) ---------- */
+.menu-button {
+    width: 400px;
+    height: 75px;
+    margin: 4px 0;
+    padding: 0 0 0 64px;
+    border-width: 0;
+    border-radius: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/UI/Textures/UI_MenuButton_Normal.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    font-size: 24px;
+    letter-spacing: 2px;
+    -unity-font-style: bold-and-italic;
+    -unity-text-align: middle-left;
+    color: var(--text);
+    transition-property: translate;
+    transition-duration: 0.12s;
+}
+.menu-button:hover {
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/UI/Textures/UI_MenuButton_Hover.png");
+    color: #FFFFFF;
+    translate: 8px 0;
+}
+.menu-button:active {
+    translate: 4px 0;
+}
+
+/* ---------- Settings rows ---------- */
+.settings-row {
+    flex-direction: row;
+    align-items: center;
+    width: 640px;
+    height: 64px;
+}
+
+.settings-icon {
+    width: 34px;
+    height: 34px;
+    margin-right: 14px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+.settings-icon--music   { background-image: url("project://database/Assets/UI/Textures/UI_Icon_Music.png"); }
+.settings-icon--sound   { background-image: url("project://database/Assets/UI/Textures/UI_Icon_Volume.png"); }
+.settings-icon--camera  { background-image: url("project://database/Assets/UI/Textures/UI_Icon_Camera.png"); }
+.settings-icon--sky     { background-image: url("project://database/Assets/UI/Textures/UI_Icon_Sky.png"); }
+.settings-icon--quality { background-image: url("project://database/Assets/UI/Textures/UI_Icon_Quality.png"); }
+
+.settings-label {
+    width: 160px;
+    margin: 0;
+    padding: 0;
+    font-size: 22px;
+    letter-spacing: 1px;
+    -unity-font-style: bold-and-italic;
+    -unity-text-align: middle-left;
+    color: var(--text);
+}
+
+.settings-value {
+    width: 60px;
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    -unity-font-style: bold-and-italic;
+    -unity-text-align: middle-right;
+    color: var(--text-dim);
+}
+
+/* ---------- Slider ---------- */
+.settings-slider {
+    width: 360px;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+}
+.settings-slider .unity-base-slider__tracker {
+    height: 16px;
+    margin-top: -8px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/UI/Textures/UI_Slider_Track.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-slice-left: 14;
+    -unity-slice-right: 14;
+}
+.settings-slider__fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    background-image: url("project://database/Assets/UI/Textures/UI_Slider_Fill.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-slice-left: 14;
+    -unity-slice-right: 14;
+}
+.settings-slider .unity-base-slider__dragger {
+    width: 32px;
+    height: 32px;
+    margin-top: -16px;
+    border-width: 0;
+    border-radius: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/UI/Textures/UI_Slider_Handle.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+.settings-slider .unity-base-slider__dragger-border {
+    display: none;
+}
+
+/* ---------- Quality selector ( <  HIGH  > ) ---------- */
+.quality-selector {
+    flex-direction: row;
+    align-items: center;
+    width: 420px;
+}
+
+.arrow-button {
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    -unity-background-scale-mode: scale-to-fit;
+    transition-property: scale;
+    transition-duration: 0.1s;
+}
+.arrow-button:hover    { background-color: rgba(0, 0, 0, 0); scale: 1.1 1.1; }
+.arrow-button:active   { scale: 0.92 0.92; }
+.arrow-button:disabled { opacity: 0.3; }
+.arrow-button--left  { background-image: url("project://database/Assets/UI/Textures/UI_Button_ArrowLeft.png"); }
+.arrow-button--right { background-image: url("project://database/Assets/UI/Textures/UI_Button_ArrowRight.png"); }
+
+.quality-value {
+    flex-grow: 1;
+    margin: 0;
+    padding: 0;
+    font-size: 24px;
+    letter-spacing: 2px;
+    -unity-font-style: bold-and-italic;
+    -unity-text-align: middle-center;
+    color: var(--pink);
+}
+
+/* ---------- Hover cursor: pink arrow with a sakura flower ---------- */
+/* Numbers after url() = hotspot, the pixel that clicks (the tip of the arrow). */
+.menu-button,
+.arrow-button,
+.settings-slider {
+    cursor: url("project://database/Assets/UI/Textures/Cursors/Cursor_Hover.png") 3 2;
+}
+
+/* ---------- Shared ---------- */
+.hidden { display: none; }

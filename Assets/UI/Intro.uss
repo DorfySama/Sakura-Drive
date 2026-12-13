@@ -1,0 +1,134 @@
+/* =========================================================
+   Sakura Drive - studio intro (DSAMA CREATIONS)
+   Every element starts in its "--hidden" state. IntroController removes
+   those classes one by one, and the transitions below animate them.
+   ========================================================= */
+
+.intro-root {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background-color: rgb(16, 18, 30);
+}
+
+.intro-petals {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    overflow: hidden;
+}
+
+.intro-petal {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background-image: url("project://database/Assets/UI/Textures/Intro/UI_Petal.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.intro-center {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- Studio mark: spins in with a small bounce ---------- */
+.intro-mark {
+    width: 300px;
+    height: 300px;
+    margin-bottom: 36px;
+    transition-property: opacity, scale, rotate;
+    transition-duration: 0.5s, 0.9s, 0.9s;
+    transition-timing-function: ease-out, ease-out-back, ease-out-back;
+}
+.intro-mark--hidden {
+    opacity: 0;
+    scale: 0.5 0.5;
+    rotate: -120deg;
+}
+
+/* Three layers on top of each other */
+.intro-mark__layer {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    -unity-background-scale-mode: scale-to-fit;
+    transform-origin: center;
+}
+.intro-mark__ring   { background-image: url("project://database/Assets/UI/Textures/Intro/Studio_Ring.png"); }
+.intro-mark__glow   { background-image: url("project://database/Assets/UI/Textures/Intro/Studio_Glow.png"); }
+.intro-mark__flower { background-image: url("project://database/Assets/UI/Textures/Intro/Studio_Flower.png"); }
+
+/* ---------- DSAMA CREATIONS: slides up ---------- */
+.intro-word {
+    width: 760px;
+    height: 104px;
+    background-image: url("project://database/Assets/UI/Textures/Intro/Studio_Wordmark.png");
+    -unity-background-scale-mode: scale-to-fit;
+    transition-property: opacity, translate;
+    transition-duration: 0.6s, 0.7s;
+    transition-timing-function: ease-out, ease-out-cubic;
+}
+.intro-word--hidden {
+    opacity: 0;
+    translate: 0 40px;
+}
+
+/* ---------- Pink line: opens from the middle ---------- */
+.intro-line {
+    width: 420px;
+    height: 17px;
+    margin-top: 14px;
+    background-image: url("project://database/Assets/UI/Textures/UI_Divider.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    transition-property: scale, opacity;
+    transition-duration: 0.7s, 0.3s;
+    transition-timing-function: ease-out-cubic, ease-out;
+}
+.intro-line--hidden {
+    scale: 0 1;
+    opacity: 0;
+}
+
+/* ---------- presents: letters spread out ---------- */
+.intro-presents {
+    margin-top: 6px;
+    font-size: 30px;
+    letter-spacing: 12px;
+    -unity-font-style: bold-and-italic;
+    color: rgb(170, 176, 200);
+    transition-property: opacity, letter-spacing;
+    transition-duration: 0.8s, 1.2s;
+    transition-timing-function: ease-out, ease-out-cubic;
+}
+.intro-presents--hidden {
+    opacity: 0;
+    letter-spacing: 0px;
+}
+
+/* ---------- Small credit at the bottom ---------- */
+.intro-credit {
+    position: absolute;
+    left: 0; right: 0; bottom: 48px;
+    font-size: 20px;
+    letter-spacing: 2px;
+    -unity-font-style: italic;
+    -unity-text-align: middle-center;
+    color: rgba(238, 240, 246, 0.5);
+    transition-property: opacity;
+    transition-duration: 1s;
+}
+.intro-credit--hidden {
+    opacity: 0;
+}
+
+/* ---------- Fade from and to black ---------- */
+.intro-fader {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background-color: rgb(8, 9, 15);
+    opacity: 1;
+    transition-property: opacity;
+    transition-duration: 0.6s;
+}
+.intro-fader--clear {
+    opacity: 0;
+}

@@ -1,0 +1,32 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Template name="Settings" src="Settings.uxml" />
+    <Style src="Menu.uss" />
+    <Style src="MainMenu.uss" />
+
+    <!-- ===== ROOT: the whole screen ===== -->
+    <ui:VisualElement name="MainMenu" class="main-root">
+
+        <ui:VisualElement name="Background" class="main-bg" picking-mode="Ignore" />
+        <ui:VisualElement name="Shade" class="main-shade" picking-mode="Ignore" />
+
+        <!-- Left column: logo and buttons -->
+        <ui:VisualElement name="MenuColumn" class="main-column">
+            <ui:VisualElement name="Logo" class="main-logo intro" picking-mode="Ignore" />
+            <ui:VisualElement class="menu-divider main-divider intro" />
+
+            <ui:VisualElement name="Buttons" class="main-buttons">
+                <ui:Button name="BtnPlay" text="PLAY" class="menu-button main-button intro" />
+                <ui:Button name="BtnSettings" text="SETTINGS" class="menu-button main-button intro" />
+                <ui:Button name="BtnQuit" text="QUIT" class="menu-button main-button intro" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:Label name="Version" text="v0.1" class="main-version" picking-mode="Ignore" />
+
+        <!-- Settings window (the same one as in the pause menu) -->
+        <ui:Instance template="Settings" name="SettingsOverlay" class="overlay hidden" />
+
+        <!-- Black layer for the fade-in at start and the fade-out when Play is pressed -->
+        <ui:VisualElement name="Fader" class="fader" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

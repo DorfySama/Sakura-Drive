@@ -1,0 +1,26 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="Intro.uss" />
+
+    <!-- ===== Studio intro: DSAMA CREATIONS presents ===== -->
+    <ui:VisualElement name="Intro" class="intro-root">
+
+        <!-- IntroController fills this layer with falling sakura petals -->
+        <ui:VisualElement name="PetalLayer" class="intro-petals" picking-mode="Ignore" />
+
+        <ui:VisualElement name="Center" class="intro-center" picking-mode="Ignore">
+            <!-- Mark = ring (still) + glow (breathing) + flower (spinning), animated by IntroController -->
+            <ui:VisualElement name="Mark" class="intro-mark intro-mark--hidden" picking-mode="Ignore">
+                <ui:VisualElement name="MarkRing" class="intro-mark__layer intro-mark__ring" picking-mode="Ignore" />
+                <ui:VisualElement name="MarkGlow" class="intro-mark__layer intro-mark__glow" picking-mode="Ignore" />
+                <ui:VisualElement name="MarkFlower" class="intro-mark__layer intro-mark__flower" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="Wordmark" class="intro-word intro-word--hidden" />
+            <ui:VisualElement name="Line" class="intro-line intro-line--hidden" />
+            <ui:Label name="Presents" text="presents" class="intro-presents intro-presents--hidden" />
+        </ui:VisualElement>
+
+        <ui:Label name="Credit" text="a game by Egor Batîri · DorfySama" class="intro-credit intro-credit--hidden" picking-mode="Ignore" />
+
+        <ui:VisualElement name="Fader" class="intro-fader" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

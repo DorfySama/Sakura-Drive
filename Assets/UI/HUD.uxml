@@ -1,0 +1,69 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Template name="Settings" src="Settings.uxml" />
+    <Style src="HUD.uss" />
+    <Style src="Menu.uss" />
+
+    <!-- ===== ROOT: the whole screen ===== -->
+    <ui:VisualElement name="HUD" class="hud-root" picking-mode="Ignore">
+
+        <!-- ===== TOP: minimap on the left, buttons on the right ===== -->
+        <ui:VisualElement name="TopBar" class="hud-bar hud-bar--top" picking-mode="Ignore">
+
+            <ui:VisualElement name="Minimap" class="minimap" picking-mode="Ignore">
+                <ui:VisualElement name="MinimapMask" class="minimap__mask" picking-mode="Ignore">
+                    <ui:VisualElement name="MinimapMap" class="minimap__map" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="MinimapFrame" class="minimap__frame" picking-mode="Ignore" />
+                <ui:VisualElement name="MinimapPlayer" class="minimap__player" picking-mode="Ignore" />
+                <ui:VisualElement name="MinimapNorth" class="minimap__north" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="TopButtons" class="top-buttons" picking-mode="Ignore">
+                <ui:Button name="BtnPause" class="hud-button hud-button--pause" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Spacer: pushes the bottom bar down -->
+        <ui:VisualElement name="Spacer" class="hud-spacer" picking-mode="Ignore" />
+
+        <!-- ===== BOTTOM: hints on the left, gauges on the right ===== -->
+        <ui:VisualElement name="BottomBar" class="hud-bar hud-bar--bottom" picking-mode="Ignore">
+
+            <ui:VisualElement name="HintsPanel" class="hints-panel" picking-mode="Ignore" />
+
+            <!-- Gauges: nitro above the speedometer -->
+            <ui:VisualElement name="DriveCluster" class="drive-cluster" picking-mode="Ignore">
+
+                <ui:VisualElement name="Nitro" class="nitro" picking-mode="Ignore">
+                    <ui:VisualElement name="NitroGlow" class="nitro__glow" picking-mode="Ignore" />
+                    <ui:VisualElement name="NitroFrame" class="nitro__frame" picking-mode="Ignore" />
+                    <ui:VisualElement name="NitroFillMask" class="nitro__fill-mask" picking-mode="Ignore">
+                        <ui:VisualElement name="NitroFill" class="nitro__fill" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="Speedometer" class="speedo" picking-mode="Ignore">
+                    <ui:VisualElement name="SpeedoDial" class="speedo__dial" picking-mode="Ignore" />
+                    <ui:Label name="SpeedValue" text="0" class="speedo__value" picking-mode="Ignore" />
+                    <ui:VisualElement name="SpeedoNeedle" class="speedo__needle" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ===== PAUSE: above everything, hidden by default ===== -->
+        <ui:VisualElement name="PauseOverlay" class="overlay hidden">
+            <ui:VisualElement name="PauseWindow" class="menu-window">
+                <ui:Label name="PauseTitle" text="PAUSED" class="menu-title" />
+                <ui:VisualElement class="menu-divider" />
+                <ui:Button name="BtnContinue" text="CONTINUE" class="menu-button" />
+                <ui:Button name="BtnSettings" text="SETTINGS" class="menu-button" />
+                <ui:Button name="BtnMainMenu" text="MAIN MENU" class="menu-button" />
+                <ui:Button name="BtnQuit" text="QUIT" class="menu-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ===== SETTINGS: opened from the pause window ===== -->
+        <ui:Instance template="Settings" name="SettingsOverlay" class="overlay hidden" />
+
+    </ui:VisualElement>
+</ui:UXML>

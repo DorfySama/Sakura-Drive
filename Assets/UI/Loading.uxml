@@ -1,0 +1,35 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="Loading.uss" />
+
+    <!-- ===== ROOT: the whole screen. Hidden until SceneLoader starts a load ===== -->
+    <ui:VisualElement name="Loading" class="loading-root">
+
+        <!-- LoadingController adds "drift" or "night" at random -->
+        <ui:VisualElement name="Background" class="loading-bg" picking-mode="Ignore" />
+        <ui:VisualElement name="Shade" class="loading-shade" picking-mode="Ignore" />
+
+        <!-- Bottom block: tip, spinner, loading bar -->
+        <ui:VisualElement name="BottomBlock" class="loading-bottom">
+
+            <ui:VisualElement name="InfoRow" class="loading-info">
+                <ui:VisualElement name="TipBox" class="loading-tip">
+                    <ui:Label name="TipTitle" text="TIP" class="loading-tip__title" />
+                    <ui:Label name="TipText" text="Hold SPACE in a turn to start a drift." class="loading-tip__text" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="StatusBox" class="loading-status">
+                    <ui:VisualElement name="Spinner" class="loading-spinner" />
+                    <ui:Label name="StatusText" text="LOADING" class="loading-status__text" />
+                    <ui:Label name="PercentText" text="0%" class="loading-status__percent" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="Bar" class="loading-bar">
+                <ui:VisualElement name="BarFrame" class="loading-bar__frame" />
+                <ui:VisualElement name="BarFillMask" class="loading-bar__fill-mask">
+                    <ui:VisualElement name="BarFill" class="loading-bar__fill" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
